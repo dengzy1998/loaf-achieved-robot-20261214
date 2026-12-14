@@ -44,10 +44,16 @@ def check_png(data: bytes) -> None:
         raise ValueError(f"asset is {width}x{height}, expected 1024x1024")
 
 
+def load_picture() -> bytes:
+    """Read the shipped picture and hold it to the gate before writing."""
+    data = asset_path().read_bytes()
+    check_png(data)
+    return data
+
+
 def main() -> int:
     source = asset_path()
-    data = source.read_bytes()
-    check_png(data)
+    data = load_picture()
     target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
     # Write via a temp file in the same directory, then rename, so a
